@@ -1,3 +1,4 @@
+import os
 import lancedb
 import json
 import pandas
@@ -10,12 +11,19 @@ def setup_vector_db(path):
   return vector_db
 
 def ingest_data_to_vector_db(table):
-    with open("data/flydubai_flight_1073_Incident.json", "r") as file:
+    with open("data/flydubai_flight_1073_Incident.json", "r", encoding="utf-8") as file:
         data = json.loads(file.read())
     table.add(data)
 
     # Synthetic distractors (doc_1001+): stress-test data, not news. See data/distractors_synthetic.json
     with open("data/distractors_synthetic.json", "r", encoding="utf-8") as file:
+        table.add(json.loads(file.read()))
+
+    # Synthetic look-alike identifiers (doc_1305+): near-miss IDs/names/numbers that must NOT
+    # answer any eval query. Used to test whether dense or BM25 confuses near-identical IDs.
+    # LOOKALIKE_FILE lets the eval compare short vs length-matched versions of the same set.
+    lookalike_path = os.environ.get("LOOKALIKE_FILE", "data/distractors_lookalike_long.json")
+    with open(lookalike_path, "r", encoding="utf-8") as file:
         table.add(json.loads(file.read()))
 
 def add_data_to_vector_db(table):
