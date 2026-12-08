@@ -11,7 +11,7 @@ def setup_vector_db(path):
   return vector_db
 
 def ingest_data_to_vector_db(table):
-    with open("data/flydubai_flight_1073_Incident.json", "r") as file:
+    with open("data/flydubai_flight_1073_Incident.json", "r", encoding="utf-8") as file:
         data = json.loads(file.read())
     table.add(data)
 

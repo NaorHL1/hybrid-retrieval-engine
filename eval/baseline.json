@@ -1,11 +1,11 @@
 {
- "created": "2026-11-25",
+ "created": "2026-12-09",
  "threshold": 0.05,
  "note": "Refreeze only on purpose: python -m eval.run --write-baseline, and review the diff.",
  "fingerprint": {
   "corpus": {
    "n_docs": 495,
-   "sha256": "05f1e3e022c08aad25715d4fa548775cc36506ff852f6892ab791b1e3d665f22"
+   "sha256": "28b6823287d78eff9dc11e785f737009bd8ab4d2895bdf48903636d8752e9c4b"
   },
   "queries_sha256": "e0cd4d79f40e385e43bf8f23977f2b8b58b8eb690b18b8926a70f611b79b4b2c",
   "rrf_pool": 1000,
@@ -21,7 +21,7 @@
    "dense": {
     "hit@1": 0.4222,
     "hit@3": 0.6667,
-    "mrr": 0.5733
+    "mrr": 0.5734
    },
    "bm25": {
     "hit@1": 0.6222,
