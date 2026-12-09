@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/retrieval.py)",
+      "Edit(/eval/metrics.py)",
+      "Edit(/eval/gate.py)",
+      "Edit(/eval/run.py)"
+    ]
+  }
+}
